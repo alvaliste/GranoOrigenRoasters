@@ -1,0 +1,7 @@
+GranoOrigen Roasters - JavaFX + MySQL (XAMPP)
+
+1) Abrir XAMPP y activar MySQL.
+2) Ejecutar el script  src/main/java/cl/duoc/granoorigen/utils/script_granoorigen.sql
+   (phpMyAdmin > Importar/SQL, o desde el Database de IntelliJ). Crea la base tostaduria_granoorigen con datos ficticios.
+3) Conexión (utils/Conexion.java): localhost:3306, usuario root, sin contraseña.
+4) Abrir el proyecto en IntelliJ y ejecutar:  mvn clean javafx:run

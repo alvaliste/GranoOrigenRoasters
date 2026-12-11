@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="700.0" prefWidth="1100.0" styleClass="raiz" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.granoorigen.controller.LoteTuesteController">
+
+    <top>
+        <VBox styleClass="cabecera">
+            <Label fx:id="labelTitulo" styleClass="titulo" text="☕ GranoOrigen Roasters" />
+            <Label fx:id="labelSubtitulo" styleClass="subtitulo" text="Tostaduría de Café de Especialidad · Gestión de lotes de tueste" />
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="15.0">
+
+            <padding>
+                <Insets bottom="10" left="20" right="20" top="15" />
+            </padding>
+
+            <Label fx:id="labelListadoLotes" styleClass="seccion" text="Listado de lotes de tueste" />
+
+            <HBox alignment="CENTER_LEFT" spacing="10">
+
+                <Label fx:id="labelBuscarCodigo" text="Código" />
+
+                <TextField fx:id="textFieldBuscarCodigo" promptText="CAF-XX-0000" HBox.hgrow="ALWAYS" />
+
+                <Button fx:id="buttonBuscar" onAction="#buscarLote" text="Buscar" />
+
+                <Button fx:id="buttonListar" onAction="#listarTodoLotes" text="Listar todos" />
+
+            </HBox>
+
+            <TableView fx:id="tableViewLotes" VBox.vgrow="ALWAYS">
+
+                <columns>
+
+                    <TableColumn fx:id="tableColumnCodigoLote" prefWidth="110" text="Código" />
+
+                    <TableColumn fx:id="tableColumnTipo" prefWidth="90" text="Tipo" />
+
+                    <TableColumn fx:id="tableColumnVariedad" prefWidth="150" text="Variedad" />
+
+                    <TableColumn fx:id="tableColumnPesoVerdeKg" prefWidth="80" text="Peso (kg)" />
+
+                    <TableColumn fx:id="tableColumnConsumoPreferente" prefWidth="110" text="Consumo pref." />
+
+                    <TableColumn fx:id="tableColumnEstado" prefWidth="140" text="Estado" />
+
+                    <TableColumn fx:id="tableColumnTostador" prefWidth="170" text="Maestro tostador" />
+
+                    <TableColumn fx:id="tableColumnPuntaje" prefWidth="70" text="Puntaje" />
+
+                    <TableColumn fx:id="tableColumnExportacion" prefWidth="90" text="Exportación" />
+
+                </columns>
+
+            </TableView>
+
+            <HBox alignment="CENTER_LEFT" spacing="10">
+
+                <Button fx:id="buttonNuevoLote" onAction="#abrirFormularioRegistro" styleClass="boton-principal" text="＋ Registrar lote" />
+
+                <Button fx:id="buttonAvanzar" onAction="#avanzarEtapa" text="Avanzar etapa" />
+
+                <Button fx:id="buttonFicha" onAction="#verFichaCata" text="Ver ficha de cata" />
+
+                <Button fx:id="buttonEliminar" onAction="#eliminarLote" text="Eliminar lote" />
+
+            </HBox>
+
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="20" styleClass="pie">
+
+            <padding>
+                <Insets bottom="15" left="20" right="20" top="15" />
+            </padding>
+
+            <Label fx:id="labelMensaje" text="Sistema preparado" />
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <Label fx:id="labelTotalLotes" text="Total de lotes:" />
+
+            <Label fx:id="labelCantidadLotes" text="0" />
+
+        </HBox>
+    </bottom>
+
+</BorderPane>

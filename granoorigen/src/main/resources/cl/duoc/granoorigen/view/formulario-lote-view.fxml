@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefWidth="760.0" styleClass="raiz" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+
+    <top>
+        <VBox styleClass="cabecera">
+            <Label styleClass="titulo" text="Registrar lote de tueste" />
+            <Label styleClass="subtitulo" text="Complete los datos del lote y asigne un maestro tostador" />
+        </VBox>
+    </top>
+
+    <center>
+        <HBox spacing="25">
+
+            <padding>
+                <Insets bottom="10" left="20" right="20" top="15" />
+            </padding>
+
+            <!-- Columna izquierda: datos comunes y tostador -->
+            <VBox prefWidth="340.0" spacing="8.0" HBox.hgrow="ALWAYS">
+
+                <Label styleClass="seccion" text="Datos del lote" />
+
+                <Label text="Código del lote" />
+                <TextField fx:id="textFieldCodigoLote" promptText="CAF-XX-0000" />
+
+                <Label text="Variedad de grano" />
+                <TextField fx:id="textFieldVariedad" />
+
+                <Label text="Peso verde (kg)" />
+                <TextField fx:id="textFieldPesoVerdeKg" promptText="1,0 a 150,0" />
+
+                <Label text="Consumo preferente" />
+                <DatePicker fx:id="datePickerConsumo" maxWidth="Infinity" />
+
+                <Label text="Tipo de tueste" />
+                <ComboBox fx:id="comboBoxTipo" maxWidth="Infinity" promptText="Seleccione tipo" />
+
+                <Label styleClass="seccion" text="Maestro tostador" />
+
+                <fx:define>
+                    <ToggleGroup fx:id="toggleTostador" />
+                </fx:define>
+                <RadioButton fx:id="radioButtonExistente" selected="true" text="Usar tostador registrado" toggleGroup="$toggleTostador" />
+                <ComboBox fx:id="comboBoxTostador" maxWidth="Infinity" promptText="Seleccione tostador" />
+
+                <RadioButton fx:id="radioButtonNuevo" text="Registrar nuevo tostador" toggleGroup="$toggleTostador" />
+                <VBox fx:id="vboxNuevoTostador" spacing="8">
+                    <TextField fx:id="textFieldCodigoTostador" promptText="Código (ej: TOS-003)" />
+                    <TextField fx:id="textFieldNombreTostador" promptText="Nombre completo" />
+                    <CheckBox fx:id="checkBoxQGrader" text="Certificación Q Grader" />
+                </VBox>
+
+            </VBox>
+
+            <!-- Columna derecha: datos propios de cada tipo -->
+            <VBox prefWidth="320.0" spacing="8.0" HBox.hgrow="ALWAYS">
+
+                <Label styleClass="seccion" text="Tueste Filtro" />
+
+                <VBox fx:id="vboxFiltro" spacing="8">
+                    <Label text="Nivel de acidez (1 a 10)" />
+                    <TextField fx:id="textFieldNivelAcidez" />
+
+                    <Label text="Perfil de tueste" />
+                    <ComboBox fx:id="comboBoxPerfil" maxWidth="Infinity" promptText="Seleccione perfil" />
+
+                    <Label text="Notas florales" />
+                    <CheckBox fx:id="checkBoxNotasFlorales" text="Sí" />
+                </VBox>
+
+                <Label styleClass="seccion" text="Tueste Espresso" />
+
+                <VBox fx:id="vboxEspresso" spacing="8">
+                    <Label text="Porcentaje de robusta (0 a 50)" />
+                    <TextField fx:id="textFieldPorcentajeRobusta" />
+
+                    <Label text="Tiempo de desarrollo (15 a 300 s)" />
+                    <TextField fx:id="textFieldTiempoDesarrollo" />
+
+                    <Label text="Descafeinado natural" />
+                    <CheckBox fx:id="checkBoxDescafeinado" text="Sí" />
+                </VBox>
+
+            </VBox>
+
+        </HBox>
+    </center>
+
+    <bottom>
+        <VBox spacing="10" styleClass="pie">
+
+            <padding>
+                <Insets bottom="15" left="20" right="20" top="15" />
+            </padding>
+
+            <Label fx:id="labelMensajeFormulario" styleClass="mensaje-error" />
+
+            <HBox alignment="CENTER_RIGHT" spacing="10">
+                <Button fx:id="buttonRegistrar" onAction="#registrarLote" styleClass="boton-principal" text="Registrar" />
+                <Button fx:id="buttonLimpiar" onAction="#limpiar" text="Limpiar" />
+                <Button fx:id="buttonCancelar" onAction="#cancelarRegistro" text="Cancelar" />
+            </HBox>
+
+        </VBox>
+    </bottom>
+
+</BorderPane>
