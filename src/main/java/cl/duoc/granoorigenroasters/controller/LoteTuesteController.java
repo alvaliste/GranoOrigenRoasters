@@ -18,6 +18,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 
 public class LoteTuesteController {
     @FXML private Label labelTitulo;
@@ -28,7 +29,9 @@ public class LoteTuesteController {
     @FXML private Label labelTotalLotes;
     @FXML private Label labelCantidadLotes;
     @FXML private TextField textFieldBuscarCodigo;
+    @FXML private ComboBox<String> comboBoxFiltroTipo;
     @FXML private Button buttonNuevoLote;
+    @FXML private Button buttonModificar;
     @FXML private Button buttonAvanzar;
     @FXML private Button buttonFicha;
     @FXML private Button buttonEliminar;
@@ -48,6 +51,8 @@ public class LoteTuesteController {
     @FXML private VBox vboxFiltro;
     @FXML private VBox vboxEspresso;
     @FXML private VBox vboxNuevoTostador;
+    @FXML private Label labelTituloFormulario;
+    @FXML private Label labelSubtituloFormulario;
     @FXML private Label labelMensajeFormulario;
     @FXML private TextField textFieldCodigoLote;
     @FXML private TextField textFieldVariedad;
@@ -70,9 +75,16 @@ public class LoteTuesteController {
     @FXML private Button buttonLimpiar;
     @FXML private Button buttonCancelar;
 
+    private LoteTueste loteEnEdicion;
+
     @FXML
     public void initialize(){
         if (tableViewLotes != null) {
+            if (comboBoxFiltroTipo.getItems().isEmpty()) {
+                comboBoxFiltroTipo.getItems().addAll("TODOS", "FILTRO", "ESPRESSO");
+                comboBoxFiltroTipo.setValue("TODOS");
+                comboBoxFiltroTipo.setOnAction(event -> cargarTabla());
+            }
             cargarTabla();
         }
         if (comboBoxTipo != null) {
@@ -105,6 +117,9 @@ public class LoteTuesteController {
                     vboxEspresso.setDisable(false);
                 }
             });
+            if (loteEnEdicion != null) {
+                cargarLoteEnFormulario();
+            }
         }
     }
 
@@ -125,15 +140,22 @@ public class LoteTuesteController {
             tableColumnTostador.setCellValueFactory(new PropertyValueFactory<>("nombreTostador"));
             tableColumnPuntaje.setCellValueFactory(new PropertyValueFactory<>("puntajeTexto"));
             tableColumnExportacion.setCellValueFactory(new PropertyValueFactory<>("aptoExportacion"));
-            /* ↓ Inicio de su código ↓ */
-            ObservableList<LoteTueste> data = FXCollections.observableArrayList(new LoteTuesteRepository().obtenerLotes());
+
+            LoteTuesteRepository repo = new LoteTuesteRepository();
+            String filtro = comboBoxFiltroTipo.getValue();
+            ArrayList<LoteTueste> lotes;
+            if (filtro == null || filtro.equals("TODOS")) {
+                lotes = repo.obtenerLotes();
+            } else {
+                lotes = repo.obtenerLotes(filtro);
+            }
+            ObservableList<LoteTueste> data = FXCollections.observableArrayList(lotes);
             tableViewLotes.setItems(data);
 
             labelCantidadLotes.setText(String.valueOf(data.size()));
         }catch (Exception ex){
             mostrarMensaje( ex.getMessage() );
         }
-
     }
 
     public void limpiarFormulario(){
@@ -168,20 +190,59 @@ public class LoteTuesteController {
         textFieldCodigoLote.requestFocus();
     }
 
+    public void cargarLoteEnFormulario(){
+        LoteTueste l = loteEnEdicion;
+        labelTituloFormulario.setText("Modificar lote de tueste");
+        labelSubtituloFormulario.setText("El código y el tipo del lote no se pueden modificar");
+        buttonRegistrar.setText("Guardar cambios");
+
+        textFieldCodigoLote.setText(l.getCodigoLote());
+        textFieldCodigoLote.setDisable(true);
+        textFieldVariedad.setText(l.getVariedadGrano());
+        textFieldPesoVerdeKg.setText(String.valueOf(l.getPesoVerdeKg()));
+        datePickerConsumo.setValue(l.getFechaConsumoPreferente());
+
+        radioButtonExistente.setSelected(true);
+        cambiarModoTostador();
+        for (MaestroTostador t : comboBoxTostador.getItems()) {
+            if (t.getCodigoTostador().equals(l.getTostador().getCodigoTostador())) {
+                comboBoxTostador.setValue(t);
+            }
+        }
+
+        comboBoxTipo.setValue(l.getTipo());
+        comboBoxTipo.setDisable(true);
+        if (l instanceof TuesteFiltro tf) {
+            vboxFiltro.setDisable(false);
+            vboxEspresso.setDisable(true);
+            textFieldNivelAcidez.setText(String.valueOf(tf.getNivelAcidez()));
+            comboBoxPerfil.setValue(tf.getPerfilTueste());
+            checkBoxNotasFlorales.setSelected(tf.isNotasFlorales());
+        } else if (l instanceof TuesteEspresso te) {
+            vboxFiltro.setDisable(true);
+            vboxEspresso.setDisable(false);
+            textFieldPorcentajeRobusta.setText(String.valueOf(te.getPorcentajeRobusta()));
+            textFieldTiempoDesarrollo.setText(String.valueOf(te.getTiempoDesarrolloSeg()));
+            checkBoxDescafeinado.setSelected(te.isDescafeinadoNatural());
+        }
+        labelMensajeFormulario.setText("");
+    }
+
     public void mostrarMensaje(String mensaje){
         Alert alerta = new Alert(Alert.AlertType.INFORMATION);
         alerta.setContentText(mensaje);
         alerta.show();
     }
 
-    @FXML protected void abrirFormularioRegistro() {
+    private void abrirFormulario(LoteTueste lote) {
         try {
+            loteEnEdicion = lote;
             FXMLLoader loader = new FXMLLoader(App.class.getResource("view/formulario-lote-view.fxml"));
-            loader.setController(this);   // mismo controlador para las dos vistas
+            loader.setController(this);
             Scene scene = new Scene(loader.load());
 
             Stage stage = new Stage();
-            stage.setTitle("Registrar lote de tueste");
+            stage.setTitle(lote == null ? "Registrar lote de tueste" : "Modificar lote " + lote.getCodigoLote());
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.initOwner(buttonNuevoLote.getScene().getWindow());
             stage.setScene(scene);
@@ -189,7 +250,22 @@ public class LoteTuesteController {
             labelMensaje.setText("Sistema preparado");
         } catch (Exception ex) {
             labelMensaje.setText(ex.getMessage());
+        } finally {
+            loteEnEdicion = null;
         }
+    }
+
+    @FXML protected void abrirFormularioRegistro() {
+        abrirFormulario(null);
+    }
+
+    @FXML protected void abrirFormularioModificacion() {
+        LoteTueste l = tableViewLotes.getSelectionModel().getSelectedItem();
+        if (l == null) {
+            labelMensaje.setText("Seleccione un lote de la tabla para modificar");
+            return;
+        }
+        abrirFormulario(l);
     }
 
     @FXML protected void avanzarEtapa() {
@@ -229,6 +305,11 @@ public class LoteTuesteController {
                 return;
             }
             String codigoLote = l.getCodigoLote();
+            Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION, "¿Desea eliminar el lote " + codigoLote + "?", ButtonType.YES, ButtonType.NO);
+            confirmacion.setHeaderText(null);
+            if (confirmacion.showAndWait().orElse(ButtonType.NO) != ButtonType.YES) {
+                return;
+            }
             boolean resp = new LoteTuesteRepository().eliminarLote(codigoLote);
             if(resp){
                 mostrarMensaje("LOTE ELIMINADO");
@@ -271,6 +352,7 @@ public class LoteTuesteController {
                 mostrarMensaje("LOTE NO EXISTE");
                 return;
             }
+            comboBoxFiltroTipo.setValue("TODOS");
             cargarTabla();
             for (LoteTueste item : tableViewLotes.getItems()) {
                 if (item.getCodigoLote().equals(codigo)) {
@@ -288,11 +370,13 @@ public class LoteTuesteController {
         textFieldBuscarCodigo.clear();
         tableViewLotes.getSelectionModel().clearSelection();
         labelMensaje.setText("Sistema preparado");
+        comboBoxFiltroTipo.setValue("TODOS");
         cargarTabla();
     }
-// Formulario:
+
     @FXML protected void registrarLote() {
         try {
+            boolean edicion = loteEnEdicion != null;
             if (textFieldCodigoLote.getText().isBlank() || textFieldVariedad.getText().isBlank() || textFieldPesoVerdeKg.getText().isBlank() || comboBoxTipo.getValue() == null) {
                 labelMensajeFormulario.setText("Complete todos los campos obligatorios");
                 return;
@@ -312,13 +396,14 @@ public class LoteTuesteController {
                 labelMensajeFormulario.setText("El peso verde debe estar entre 1,0 y 150,0 kg");
                 return;
             }
-            if (fechaConsumo == null || !fechaConsumo.isAfter(LocalDate.now())) {
+            boolean fechaCambio = !edicion || !fechaConsumo_igual(fechaConsumo, loteEnEdicion);
+            if (fechaConsumo == null || (fechaCambio && !fechaConsumo.isAfter(LocalDate.now()))) {
                 labelMensajeFormulario.setText("La fecha de consumo preferente debe ser posterior a hoy");
                 return;
             }
 
             LoteTuesteRepository repo = new LoteTuesteRepository();
-            if (repo.obtenerLote(codigoLote) != null) {
+            if (!edicion && repo.obtenerLote(codigoLote) != null) {
                 labelMensajeFormulario.setText("Ya existe un lote con el código " + codigoLote);
                 return;
             }
@@ -379,20 +464,24 @@ public class LoteTuesteController {
                 labelMensajeFormulario.setText("Tipo de tueste no válido");
                 return;
             }
+
+            if (edicion) {
+                lote.setEstado(loteEnEdicion.getEstado());
+            }
             if (tostadorNuevo) {
                 if (!repo.agregarTostador(tostador)) {
                     mostrarMensaje("TOSTADOR NO REGISTRADO");
                     return;
                 }
             }
-            boolean resp = repo.agregarLote(lote);
+            boolean resp = edicion ? repo.modificarLote(lote) : repo.agregarLote(lote);
             if(resp){
-                mostrarMensaje("LOTE REGISTRADO");
+                mostrarMensaje(edicion ? "LOTE MODIFICADO" : "LOTE REGISTRADO");
                 limpiarFormulario();
                 cargarTabla();
                 cancelarRegistro();
             }else{
-                mostrarMensaje("LOTE NO REGISTRADO");
+                mostrarMensaje(edicion ? "LOTE NO MODIFICADO" : "LOTE NO REGISTRADO");
             }
         } catch (NumberFormatException e) {
             labelMensajeFormulario.setText("Ingrese valores numéricos válidos");
@@ -401,8 +490,16 @@ public class LoteTuesteController {
         }
     }
 
+    private boolean fechaConsumo_igual(LocalDate fecha, LoteTueste lote) {
+        return fecha != null && fecha.equals(lote.getFechaConsumoPreferente());
+    }
+
     @FXML protected void limpiar() {
-        limpiarFormulario();
+        if (loteEnEdicion != null) {
+            cargarLoteEnFormulario();
+        } else {
+            limpiarFormulario();
+        }
     }
 
     @FXML protected void cancelarRegistro() {

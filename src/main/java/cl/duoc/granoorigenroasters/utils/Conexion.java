@@ -2,6 +2,7 @@ package cl.duoc.granoorigenroasters.utils;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.SQLException;
 
 public class Conexion {
     private Connection cone;
@@ -18,6 +19,13 @@ public class Conexion {
     }
 
     public Connection getCone() {
+        return cone;
+    }
+
+    public Connection abrirConexion() throws SQLException {
+        if (cone == null) {
+            throw new SQLException("No se pudo conectar a la base de datos. Verifique que MySQL (XAMPP) esté encendido y que exista la base tostaduria_granoorigen.");
+        }
         return cone;
     }
 }
