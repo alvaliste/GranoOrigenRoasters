@@ -31,7 +31,7 @@ public abstract class LoteTueste implements Catable {
         setPesoVerdeKg(pesoVerdeKg);
         setTostador(tostador);
         setFechaConsumoPreferente(fechaConsumoPreferente);
-        this.estado = ESTADOS.get(0); // estado inicial obligatorio
+        this.estado = ESTADOS.get(0);
     }
 
     public abstract double calcularPuntajeCalidad();
@@ -67,7 +67,6 @@ public abstract class LoteTueste implements Catable {
                 + "Certificación: " + (esAptoExportacion() ? "APTO PARA EXPORTACIÓN" : "NO APTO PARA EXPORTACIÓN");
     }
 
-    //getters usados para la tabla (PropertyValueFactory)
     public String getPuntajeTexto() {
         return String.format("%.1f", calcularPuntajeCalidad());
     }

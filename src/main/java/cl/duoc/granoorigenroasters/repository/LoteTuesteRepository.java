@@ -1,9 +1,9 @@
 package cl.duoc.granoorigenroasters.repository;
 
-import cl.duoc.granoorigenroasters.dao.LoteTuesteDAO;
-import cl.duoc.granoorigenroasters.dao.LoteTuesteDAOImpl;
-import cl.duoc.granoorigenroasters.dao.MaestroTostadorDAO;
-import cl.duoc.granoorigenroasters.dao.MaestroTostadorDAOImpl;
+import cl.duoc.granoorigenroasters.DAO.LoteTuesteDAO;
+import cl.duoc.granoorigenroasters.DAO.LoteTuesteDAOImpl;
+import cl.duoc.granoorigenroasters.DAO.MaestroTostadorDAO;
+import cl.duoc.granoorigenroasters.DAO.MaestroTostadorDAOImpl;
 import cl.duoc.granoorigenroasters.model.LoteTueste;
 import cl.duoc.granoorigenroasters.model.MaestroTostador;
 
@@ -19,7 +19,6 @@ public class LoteTuesteRepository {
         this.tostadorDAO = new MaestroTostadorDAOImpl();
     }
 
-    // Lotes
     public boolean agregarLote(LoteTueste lote) throws SQLException {
         return loteDAO.insertar(lote);
     }
@@ -44,7 +43,6 @@ public class LoteTuesteRepository {
         return loteDAO.buscarPorCodigo(codigoLote);
     }
 
-    // Maestros tostadores
     public boolean agregarTostador(MaestroTostador tostador) throws SQLException {
         return tostadorDAO.insertar(tostador);
     }

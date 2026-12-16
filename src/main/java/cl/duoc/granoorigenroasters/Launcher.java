@@ -1,4 +1,4 @@
-package cl.duoc.granoorigenroasters.utils;
+package cl.duoc.granoorigenroasters;
 
 import javafx.application.Application;
 

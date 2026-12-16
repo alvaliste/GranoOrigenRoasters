@@ -1,10 +1,10 @@
-package cl.duoc.granoorigen.model;
+package cl.duoc.granoorigenroasters.model;
 
 import java.time.LocalDate;
 
 public class TuesteEspresso extends LoteTueste {
-    private int porcentajeRobusta;     // 0 a 50
-    private int tiempoDesarrolloSeg;   // 15 a 300
+    private int porcentajeRobusta;
+    private int tiempoDesarrolloSeg;
     private boolean descafeinadoNatural;
 
     public TuesteEspresso(String codigoLote, String variedadGrano, double pesoVerdeKg,

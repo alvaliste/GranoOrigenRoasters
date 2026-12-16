@@ -1,7 +1,7 @@
 package cl.duoc.granoorigenroasters.DAO;
 
-import cl.duoc.granoorigen.model.MaestroTostador;
-import cl.duoc.granoorigen.utils.Conexion;
+import cl.duoc.granoorigenroasters.model.MaestroTostador;
+import cl.duoc.granoorigenroasters.utils.Conexion;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

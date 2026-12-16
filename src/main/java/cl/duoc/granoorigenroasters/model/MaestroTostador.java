@@ -1,4 +1,4 @@
-package cl.duoc.granoorigen.model;
+package cl.duoc.granoorigenroasters.model;
 
 import java.util.ArrayList;
 
@@ -23,7 +23,6 @@ public class MaestroTostador {
         this.certificacionQGrader = certificacionQGrader;
     }
 
-    /** Relación uno a muchos: el maestro tostador supervisa varios lotes. */
     public void agregarLote(LoteTueste lote) {
         if (lote != null && !lotesSupervisados.contains(lote)) {
             lotesSupervisados.add(lote);

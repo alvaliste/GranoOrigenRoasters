@@ -1,4 +1,4 @@
-package cl.duoc.granoorigen.model;
+package cl.duoc.granoorigenroasters.model;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -6,8 +6,8 @@ import java.util.List;
 public class TuesteFiltro extends LoteTueste {
     public static final List<String> PERFILES = List.of("Claro", "Medio Claro");
 
-    private int nivelAcidez;       // 1 a 10
-    private String perfilTueste;   // Claro o Medio Claro
+    private int nivelAcidez;
+    private String perfilTueste;
     private boolean notasFlorales;
 
     public TuesteFiltro(String codigoLote, String variedadGrano, double pesoVerdeKg,
