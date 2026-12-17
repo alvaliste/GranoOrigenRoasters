@@ -8,4 +8,7 @@ module cl.duoc.granoorigenroasters {
 
     opens cl.duoc.granoorigenroasters to javafx.fxml;
     exports cl.duoc.granoorigenroasters;
+
+    opens cl.duoc.granoorigenroasters.controller to javafx.fxml;
+    opens cl.duoc.granoorigenroasters.model to javafx.base;
 }

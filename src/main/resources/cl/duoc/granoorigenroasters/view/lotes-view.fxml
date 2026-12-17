@@ -4,7 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<BorderPane prefHeight="700.0" prefWidth="1100.0" styleClass="raiz" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.granoorigen.controller.LoteTuesteController">
+<BorderPane prefHeight="700.0" prefWidth="1100.0" styleClass="raiz" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.granoorigenroasters.controller.LoteTuesteController">
 
     <top>
         <VBox styleClass="cabecera">
